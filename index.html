@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year, Diya</title>
+<meta name="claude:search" content="A New Year wish for Diya: two paper-puppet characters walk through a moonlit anime-style meadow on New Year's Eve, with fireworks over a distant city, mountains, stars, fireflies and fairy lights in the swaying trees. Tap Fast to make them run, tap Stop so he catches up, kneels, says I love you and hands her a rose, then fireworks burst into hearts, a countdown to the new year appears and a handwritten letter opens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f4ead8;--ink:#3a2617;--rose:#c8173a;--pink:#f3a6b1}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#0b1236;color:var(--ink);font:16px/1.4 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+#note{position:fixed;z-index:3;left:0;right:0;top:max(18px,env(safe-area-inset-top));margin:0;padding:0 16px;text-align:center;font:700 clamp(26px,4.4vw,48px)/1.05 Caveat,"Segoe Print",cursive;color:#fff;text-shadow:0 2px 3px rgba(16,52,104,.55),0 4px 24px rgba(10,40,90,.6);transition:opacity .5s,transform .5s,right .6s;pointer-events:none}
+#note small{display:block;margin-top:6px;font-size:.55em;font-weight:600;opacity:.95}
+#note.big small{font-size:.4em;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#note.hide{opacity:0;transform:translateY(-8px)}
+#note.big{font-size:clamp(44px,8vw,96px)}
+.hud{position:fixed;z-index:6;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,3vw,28px);padding:0 16px;transition:opacity .4s,transform .4s}
+.hud.hide{opacity:0;transform:translateY(14px);pointer-events:none}
+button{position:relative;font:600 clamp(19px,2.4vw,24px)/1 Fredoka,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);min-width:clamp(118px,16vw,160px);min-height:56px;padding:16px 26px 14px 40px;border:0;border-radius:14px 18px 12px 16px;cursor:pointer;background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 3px 0 rgba(80,50,25,.18),3px 6px 12px rgba(40,25,10,.3);transform:rotate(var(--r,0deg));transition:transform .15s,box-shadow .15s}
+button::before{content:"";position:absolute;left:14px;top:50%;width:15px;height:15px;margin-top:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#c9c9c9 30%,#7b7b7b 70%,#4a4a4a);box-shadow:1px 2px 2px rgba(0,0,0,.35)}
+button:hover{transform:rotate(var(--r,0deg)) translateY(-2px)}
+button:active{transform:rotate(var(--r,0deg)) translateY(2px) scale(.97);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,1px 2px 5px rgba(40,25,10,.3)}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#fast{--r:-3deg;background-color:var(--pink)}
+#stop{--r:2.5deg;background-color:var(--rose);color:#fff7f2}
+#again{--r:-2deg}
+#readL{--r:2deg;background-color:var(--pink)}
+#readL[hidden]{display:none}
+/* the letter */
+#letterBg{position:fixed;inset:0;z-index:4;background:rgba(6,9,32,.5);opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+#letterBg.open{opacity:1;visibility:visible;transition-delay:0s}
+#letter{--rot:-1deg;position:fixed;z-index:5;left:50%;top:max(16px,env(safe-area-inset-top));width:min(500px,92vw);opacity:0;visibility:hidden;transform:translateX(-50%) rotate(var(--rot)) translateY(18px) scale(.97);transition:opacity .6s,transform .7s cubic-bezier(.2,.9,.3,1.15),visibility 0s .7s}
+#letter.open{opacity:1;visibility:visible;transform:translateX(-50%) rotate(var(--rot));transition-delay:0s}
+#letter::before{content:"";position:absolute;z-index:1;top:-12px;left:50%;width:128px;height:30px;margin-left:-64px;background:rgba(243,166,177,.82);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(60,20,30,.2);clip-path:polygon(0 8%,4% 0,9% 10%,14% 0,20% 9%,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
+.paper{position:relative;max-height:calc(100dvh - 150px - env(safe-area-inset-bottom) - env(safe-area-inset-top));overflow:auto;padding:clamp(28px,4vw,42px) clamp(22px,3.6vw,42px) 18px;border-radius:6px 10px 8px 12px;color:var(--ink);font:600 clamp(21px,1.3vw + 13px,27px)/1.3 Caveat,"Segoe Print",cursive;background-color:#fbf3e4;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .18 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");box-shadow:0 1px 0 rgba(255,255,255,.8) inset,4px 10px 28px rgba(0,0,10,.5),0 2px 0 rgba(80,50,25,.15)}
+.paper p{margin:0 0 .55em}
+.paper .greet{font-size:1.3em;font-weight:700;color:var(--rose);margin-bottom:.4em}
+.paper mark{color:inherit;padding:0 .12em;background:linear-gradient(transparent 52%,rgba(243,166,177,.75) 52%,rgba(243,166,177,.75) 90%,transparent 90%)}
+.paper .love{color:var(--rose);font-weight:700}
+.paper .sign{text-align:right;font-size:1.15em;font-weight:700;margin:.2em 0 .1em}
+.paper .sign svg{width:.8em;height:.8em;vertical-align:-.05em;fill:var(--rose)}
+.paper .foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:6px}
+.paper .pressed{width:auto;height:clamp(70px,9vh,100px);transform:rotate(-28deg);margin:0 0 -8px -6px;filter:drop-shadow(2px 3px 2px rgba(60,30,20,.3))}
+#closeL{--r:-2deg;min-width:0;min-height:46px;padding:12px 20px 11px 34px;font-size:18px}
+#closeL::before{left:11px;width:12px;height:12px;margin-top:-6px}
+.ln{opacity:0;filter:blur(4px);transition:opacity .9s,filter .9s;transition-delay:calc(var(--i,0) * .55s + .5s)}
+#letter.open .ln,#letter.seen .ln{opacity:1;filter:none}
+#letter.seen .ln{transition:none}
+body.reading:not(.wideL) #note{opacity:0}
+body.wideL #letter{--rot:1.2deg;left:auto;right:4vw;top:50%;width:min(480px,36vw);transform:translateY(-50%) rotate(var(--rot)) translateY(18px) scale(.97)}
+body.wideL #letter.open{transform:translateY(-50%) rotate(var(--rot))}
+body.wideL .paper{max-height:calc(100dvh - 56px)}
+body.wideL #letterBg{display:none}
+body.wideL.reading #note{right:calc(min(480px,36vw) + 4vw)}
+#fast.pulse{animation:pulse .35s}
+@keyframes pulse{50%{transform:rotate(-3deg) scale(1.1)}}
+#again[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#note,.hud,#letter,#letterBg{transition:none}#fast.pulse{animation:none}.ln{transition:none;filter:none}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="On a moonlit New Year's Eve, a paper-puppet boy carrying a rose walks behind a girl through a meadow while fireworks burst over the city"></canvas>
+<p id="note">Tap Fast to run<small>Tap it again to go even faster</small></p>
+<div class="hud" id="hud">
+  <button id="fast" type="button">Fast</button>
+  <button id="stop" type="button">Stop</button>
+</div>
+<div class="hud hide" id="hud2">
+  <button id="readL" type="button" hidden>Read letter</button>
+  <button id="again" type="button">Again</button>
+</div>
+<div id="letterBg"></div>
+<section id="letter" aria-label="A New Year letter for Diya" aria-hidden="true">
+  <div class="paper">
+    <p class="greet ln">My dearest Diya,</p>
+    <p><span class="ln">The day you proposed to me, on <mark>20th September</mark>, was the best day of my life.</span> <span class="ln">Every day after that has been special,</span> <span class="ln">and I&rsquo;m happy all the time.</span></p>
+    <p><span class="ln">Thank you for being there with me, from my lows to my highs.</span> <span class="ln">You will be mine forever.</span> <span class="ln love">I love you soooo much.</span></p>
+    <p><span class="ln">I hope the new year comes with all the happiness and success.</span> <span class="ln">May all the days have something special for you,</span> <span class="ln">and all the nights have something calm for you.</span></p>
+    <p><span class="ln">I hope you have all the happiness in the world.</span></p>
+    <p class="sign ln">Forever yours <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.2 0 3.8 1.3 5.4 3.3 1.6-2 3.2-3.3 5.4-3.3 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg></p>
+    <div class="foot"><img class="pressed" alt=""><button id="closeL" type="button">Close</button></div>
+  </div>
+</section>
+<script src="parts.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
